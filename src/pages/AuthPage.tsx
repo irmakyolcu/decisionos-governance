@@ -3,16 +3,14 @@ import { supabase } from '@/integrations/supabase/client';
 import { lovable } from '@/integrations/lovable/index';
 import { useToast } from '@/hooks/use-toast';
 import { LanguageToggle } from '@/components/LanguageToggle';
-import { useLanguage , translate } from '@/contexts/LanguageContext';
+import { useLanguage } from '@/contexts/LanguageContext';
 import { Button } from '@/components/ui/button';
 import { Loader2 } from 'lucide-react';
 
 export default function AuthPage() {
   const { t } = useLanguage();
-  const [isLogin, setIsLogin] = useState(true);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [companyName, setCompanyName] = useState('');
   const [loading, setLoading] = useState(false);
   const { toast } = useToast();
 
@@ -20,25 +18,9 @@ export default function AuthPage() {
     e.preventDefault();
     setLoading(true);
 
-    if (isLogin) {
-      const { error } = await supabase.auth.signInWithPassword({ email, password });
-      if (error) {
-        toast({ title: t('Sign-in error'), description: error.message, variant: 'destructive' });
-      }
-    } else {
-      const { error } = await supabase.auth.signUp({
-        email,
-        password,
-        options: {
-          emailRedirectTo: window.location.origin,
-          data: { company_name: companyName },
-        },
-      });
-      if (error) {
-        toast({ title: t('Registration error'), description: error.message, variant: 'destructive' });
-      } else {
-        toast({ title: t('Registration successful'), description: t('Redirecting…') });
-      }
+    const { error } = await supabase.auth.signInWithPassword({ email, password });
+    if (error) {
+      toast({ title: t('Sign-in error'), description: error.message, variant: 'destructive' });
     }
     setLoading(false);
   };
@@ -102,43 +84,9 @@ export default function AuthPage() {
 
             <div className="flex justify-end mb-5"><LanguageToggle /></div>
 
-            {/* Tabs */}
-            <div className="flex p-1 bg-[#0a0a1a] rounded-xl border border-[#1e1e5a] mb-8">
-              <Button
-                type="button"
-                onClick={() => setIsLogin(true)}
-                className={`flex-1 py-2 text-sm font-medium rounded-lg transition-all ${
-                  isLogin ? 'text-white bg-[#1e1e5a] shadow-sm' : 'text-[#64748b] hover:text-white'
-                }`}
-              >
-                {t('Sign in')}
-              </Button>
-              <Button
-                type="button"
-                onClick={() => setIsLogin(false)}
-                className={`flex-1 py-2 text-sm font-medium rounded-lg transition-all ${
-                  !isLogin ? 'text-white bg-[#1e1e5a] shadow-sm' : 'text-[#64748b] hover:text-white'
-                }`}
-              >
-                {t('Create account')}
-              </Button>
-            </div>
+            <h2 className="mb-8 text-2xl font-semibold text-white">{t('Sign in')}</h2>
 
             <form onSubmit={handleEmailAuth} className="space-y-5">
-              {!isLogin && (
-                <div className="space-y-2">
-                  <label className="text-xs font-semibold text-[#64748b] uppercase tracking-wider">{t('Company name')}</label>
-                  <input
-                    type="text"
-                    placeholder="Acme Inc."
-                    value={companyName}
-                    onChange={(e) => setCompanyName(e.target.value)}
-                    required={!isLogin}
-                    maxLength={100}
-                    className="w-full px-4 py-3 bg-[#0a0a1a] border border-[#1e1e5a] rounded-xl text-white placeholder-[#334155] focus:ring-2 focus:ring-[#4f46e5] focus:border-transparent outline-none transition-all"
-                  />
-                </div>
-              )}
 
               <div className="space-y-2">
                 <label className="text-xs font-semibold text-[#64748b] uppercase tracking-wider">{t('Work email')}</label>
@@ -155,9 +103,7 @@ export default function AuthPage() {
               <div className="space-y-2">
                 <div className="flex justify-between items-center">
                   <label className="text-xs font-semibold text-[#64748b] uppercase tracking-wider">{t('Password')}</label>
-                  {isLogin && (
-                    <a href="#" className="text-xs font-medium text-[#4f46e5] hover:text-[#6366f1] transition-colors">{t('Forgot password')}</a>
-                  )}
+                  <a href="#" className="text-xs font-medium text-[#4f46e5] hover:text-[#6366f1] transition-colors">{t('Forgot password')}</a>
                 </div>
                 <input
                   type="password"
@@ -176,7 +122,7 @@ export default function AuthPage() {
                 className="w-full py-3.5 bg-[#4f46e5] hover:bg-[#6366f1] disabled:opacity-60 disabled:cursor-not-allowed text-white font-semibold rounded-xl shadow-[0_10px_20px_-5px_rgba(79,70,229,0.4)] transition-all active:scale-[0.98] flex items-center justify-center gap-2"
               >
                 {loading && <Loader2 className="h-4 w-4 animate-spin" />}
-                {t(isLogin ? translate("Sign in") : translate("Create account"))}
+                {t('Sign in')}
               </Button>
             </form>
 

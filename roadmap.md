@@ -40,6 +40,9 @@
 - [x] Fix automatic administrator assignment during registration; membership requires administrator approval.
 - [x] Verify registration permissions and preserve existing workspace access with permission tests and the authenticated administrator screen.
 
+# Login without registration
+- [ ] Remove self-service registration from the sign-in screen and disable new-account signup at the backend; verify existing-user sign-in remains available.
+
 # Translation corrections
 - [x] Audit all application pages, shared controls, messages and locale formatting.
 - [x] Localize remaining interface copy without changing user data or stored business values.
