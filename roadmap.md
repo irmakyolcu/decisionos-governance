@@ -41,7 +41,9 @@
 - [x] Verify registration permissions and preserve existing workspace access with permission tests and the authenticated administrator screen.
 
 # Login without registration
-- [ ] Remove self-service registration from the sign-in screen and disable new-account signup at the backend; verify existing-user sign-in remains available.
+- [x] Remove self-service registration controls and account-creation logic from the sign-in screen.
+- [ ] Disable new-account signup at the backend: blocked because Lovable Cloud is paused; resume requires explicit user approval.
+- [x] Show and verify the updated sign-in page in the mobile preview: registration controls are absent and no page errors occurred.
 
 # Translation corrections
 - [x] Audit all application pages, shared controls, messages and locale formatting.
