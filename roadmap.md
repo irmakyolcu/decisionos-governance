@@ -42,7 +42,8 @@
 
 # Login without registration
 - [x] Remove self-service registration controls and account-creation logic from the sign-in screen.
-- [ ] Disable new-account signup at the backend: blocked because Lovable Cloud is paused and cannot resume until Cloud credits are added.
+- [x] Close direct registration routes and redirect them to the existing-user sign-in page.
+- [ ] Disable new-account signup at the backend: the auth-server change was rejected because Lovable Cloud is paused; resume requires explicit user approval and available Cloud credits.
 - [ ] Restore and verify email/password and Google sign-in: user approved resuming, but the backend refused because the workspace has insufficient Cloud credits.
 - [x] Show and verify the updated sign-in page in the mobile preview: registration controls are absent and no page errors occurred.
 

@@ -26,6 +26,7 @@ import TeamPage from "./pages/TeamPage";
 import AuthPage from "./pages/AuthPage";
 import OnboardingPage from "./pages/OnboardingPage";
 import InvitePage from "./pages/InvitePage";
+import { RegistrationClosedRoute } from "./components/RegistrationClosedRoute";
 import CEOProfilePage from "./pages/CEOProfilePage";
 import DecisionIntakePage from "./pages/DecisionIntakePage";
 import DecisionMemoryPage from "./pages/DecisionMemoryPage";
@@ -209,6 +210,10 @@ const App = () => (
                 <Route path="/landing" element={<LandingPage />} />
                 <Route path="/book-demo" element={<BookDemoPage />} />
                 <Route path="/auth" element={<AuthRoute />} />
+                <Route path="/signup" element={<RegistrationClosedRoute />} />
+                <Route path="/register" element={<RegistrationClosedRoute />} />
+                <Route path="/auth/signup" element={<RegistrationClosedRoute />} />
+                <Route path="/auth/register" element={<RegistrationClosedRoute />} />
                 <Route path="/invite" element={<InviteRoute />} />
                 <Route path="/trust" element={<TrustPage />} />
                 <Route path="/*" element={<ProtectedRoutes />} />
